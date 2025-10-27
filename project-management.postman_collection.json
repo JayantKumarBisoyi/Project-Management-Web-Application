@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Project Management System",
+    "description": "API endpoints for user, project, task, and comment management.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": { "raw": "http://localhost:5000/api/users", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "users" ] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Manager Mark\",\n  \"email\": \"mark@example.com\",\n  \"password\": \"managerpass\",\n  \"role\": \"Manager\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/users", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "users" ] }
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "projects" ] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Deep Learning Project\",\n  \"description\": \"Image model\",\n  \"deadline\": \"2025-11-07\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Projects",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "projects" ] }
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": { "raw": "http://localhost:5000/api/tasks", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "tasks" ] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Train Model\",\n  \"description\": \"Train on full dataset.\",\n  \"due_date\": \"2025-11-10\",\n  \"project_id\": 1,\n  \"assigned_to\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/tasks", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "tasks" ] }
+      }
+    },
+    {
+      "name": "Update Task Status",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": { "raw": "http://localhost:5000/api/tasks/1/status", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "tasks", "1", "status" ] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Comment",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": { "raw": "http://localhost:5000/api/comments", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "comments" ] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Initial training done\",\n  \"task_id\": 1,\n  \"user_id\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Comments",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/comments", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "comments" ] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+body {
+  background: linear-gradient(135deg, #ece9e6, #ffffff);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2c3e50;
+  margin: 0;
+  padding-top: 60px;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px #d1d5db;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #fefefecc;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(44, 62, 80, 0.1);
+}
+
+button, .btn {
+  border-radius: 8px;
+  background-color: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  background-color: #1a2a38;
+  color: #f2f2f2;
+}
+
+.list-group-item {
+  background-color: #fefefe;
+  border: 1px solid #dde2e6;
+  color: #34495e;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #e8f0fe;
+  cursor: pointer;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: #ffffff !important;
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 2px #22313f;
+}
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  color: #161717;
+  font-size: 14px;
+  padding-bottom: 20px;
+}
+
+/* Add subtle button focus for accessibility */
+button:focus, .btn:focus {
+  outline: 3px solid #3498db;
+  outline-offset: 2px;
+}
+
+/* Form input styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  border: 1.5px solid #cbd5e0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  transition: border-color 0.3s ease;
+  color: #2c3e50;
+  font-size: 1rem;
+  box-shadow: inset 1px 1px 3px #f7f9fa;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 8px #3498dbaa;
+  outline: none;
+}
+
+/* Responsive container padding */
+@media (max-width: 576px) {
+  .container {
+    padding: 20px 15px;
+  }
+}
+
+
+.btn-gradient {
+  background: linear-gradient(90deg,#6a11cb 0%,#2575fc 100%);
+  color: #fff !important;
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.12s;
+  box-shadow: 0 6px 18px rgba(80,80,160,0.11);
+}
+.btn-gradient:hover {
+  background: linear-gradient(90deg,#2575fc 0%,#6a11cb 100%);
+  color: #fff !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(60,60,150,0.15);
+}
+
+
+body {
+  background: linear-gradient(120deg, #828fb0 0%, #4b94dc 100%);
+  min-height: 100vh;
+}
+
+.panel-enhanced {
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 40px 0 rgba(0,0,60,0.08);
+  background: rgba(255,255,255,0.99);
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.btn {
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+input.form-control, select.form-select {
+  border-radius: 8px;
+  border: 1px solid #bbc1e1;
+  box-shadow: 0 2px 8px 0 rgba(30,10,110,0.03);
+  font-size: 1.07rem;
+}
+input.form-control:focus, select.form-select:focus {
+  border-color: #7f9afc;
+  box-shadow: 0 4px 18px 0 rgba(90,110,250,0.05);
+}

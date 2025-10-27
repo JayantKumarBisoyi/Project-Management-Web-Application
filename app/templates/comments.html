@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Comments</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">Project Manager</a>
+    <div class="collapse navbar-collapse show">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/projects/view">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tasks/view">Tasks</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/comments/view">Comments</a></li>
+        <li class="nav-item"><a class="nav-link" href="/users/view">Users</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h1>Comments</h1>
+  <form id="comment-form" class="mb-3">
+    <textarea id="message" placeholder="Message" required class="form-control mb-2"></textarea>
+    <input type="number" id="task_id" placeholder="Task ID" required class="form-control mb-2" />
+    <input type="number" id="user_id" placeholder="User ID" required class="form-control mb-2" />
+    <button type="submit" class="btn btn-primary">Add Comment</button>
+  </form>
+
+  <ul id="comments-list" class="list-group"></ul>
+</div>
+
+<script>
+  async function loadComments() {
+    const res = await fetch('/api/comments');
+    const comments = await res.json();
+
+    const list = document.getElementById('comments-list');
+    list.innerHTML = '';
+
+    if (comments.length === 0) {
+      list.innerHTML = '<li class="list-group-item">No comments found</li>';
+      return;
+    }
+
+    comments.forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      li.textContent = `${c.message} (Task ID: ${c.task_id}, User ID: ${c.user_id})`;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('comment-form').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const message = document.getElementById('message').value;
+    const task_id = parseInt(document.getElementById('task_id').value);
+    const user_id = parseInt(document.getElementById('user_id').value);
+
+    const res = await fetch('/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, task_id, user_id }),
+    });
+
+    if (res.ok) {
+      e.target.reset();
+      loadComments();
+    } else {
+      alert('Error adding comment');
+    }
+  });
+
+  loadComments();
+</script>
+<footer>
+  <p>© 2025 Project Management System | Designed by Jayant Kumar</p>
+</footer>
+</body>
+</html>

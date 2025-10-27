@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">Project Manager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/projects/view">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tasks/view">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link" href="/comments/view">Comments</a></li>
+          <li class="nav-item active"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/users/view">Users</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h1>Dashboard</h1>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card text-white bg-primary">
+          <div class="card-body">
+            <h5 class="card-title">Total Projects</h5>
+            <p class="card-text" id="total-projects">Loading...</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-white bg-warning">
+          <div class="card-body">
+            <h5 class="card-title">Tasks To Do</h5>
+            <p class="card-text" id="tasks-todo">Loading...</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-white bg-info">
+          <div class="card-body">
+            <h5 class="card-title">Tasks In Progress</h5>
+            <p class="card-text" id="tasks-inprogress">Loading...</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mt-4">
+        <div class="card text-white bg-success">
+          <div class="card-body">
+            <h5 class="card-title">Tasks Done</h5>
+            <p class="card-text" id="tasks-done">Loading...</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mt-4">
+        <div class="card text-white bg-danger">
+          <div class="card-body">
+            <h5 class="card-title">Overdue Tasks</h5>
+            <p class="card-text" id="overdue-tasks">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mt-5">Project Completion Progress</h2>
+    <div id="projects-progress-list"></div>
+    <div id="progress-demo" class="alert alert-info">
+  
+  Project Alpha: <span class="badge bg-success">80% Complete</span>
+  <div class="progress mb-2" style="height:24px;">
+    <div class="progress-bar bg-success" style="width: 80%;">80%</div>
+  </div>
+  Project Beta: <span class="badge bg-info">40% Complete</span>
+  <div class="progress" style="height:24px;">
+    <div class="progress-bar bg-info" style="width: 40%;">40%</div>
+  </div>
+  <div class="mt-2 text-muted">This is just a demo. Real project progress will appear automatically when available.</div>
+</div>
+
+  </div>
+
+  <script>
+    async function loadDashboardData() {
+      let res = await fetch('/api/dashboard', {
+        headers: {
+          'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+        }
+      });
+      let data = await res.json();
+      document.getElementById('total-projects').innerText = data.total_projects;
+      document.getElementById('tasks-todo').innerText = data.tasks_todo;
+      document.getElementById('tasks-inprogress').innerText = data.tasks_in_progress;
+      document.getElementById('tasks-done').innerText = data.tasks_done;
+      document.getElementById('overdue-tasks').innerText = data.overdue_tasks;
+    }
+
+    async function loadProjectBars() {
+      let res = await fetch('/api/projects/progress', {
+        headers: { 'Authorization': 'Bearer ' + localStorage.getItem('access_token') }
+      });
+      let projectData = await res.json();
+      const container = document.getElementById('projects-progress-list');
+      container.innerHTML = '';
+      projectData.forEach(proj => {
+        container.innerHTML += `
+          <div class="mb-3">
+            <h5>${proj.project_name}</h5>
+            <div class="progress" style="height:24px;">
+              <div class="progress-bar bg-success" role="progressbar" style="width: ${proj.completion_percent}%;" aria-valuenow="${proj.completion_percent}" aria-valuemin="0" aria-valuemax="100">
+                ${proj.completion_percent}%
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    loadDashboardData();
+    loadProjectBars();
+  </script>
+
+  <footer class="mt-5 text-center text-muted">
+    <p>© 2025 Project Management System | Designed by Jayant Kumar</p>
+  </footer>
+</body>
+</html>

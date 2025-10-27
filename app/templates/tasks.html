@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tasks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">Project Manager</a>
+    <div class="collapse navbar-collapse show">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link " href="/projects/view">Projects</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tasks/view">Tasks</a></li>
+        <li class="nav-item"><a class="nav-link" href="/comments/view">Comments</a></li>
+        <li class="nav-item"><a class="nav-link" href="/users/view">Users</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h1>Tasks</h1>
+  <form id="task-form" class="mb-3">
+    <input type="text" id="title" placeholder="Title" required class="form-control mb-2" />
+    <input type="text" id="description" placeholder="Description" class="form-control mb-2" />
+    <input type="date" id="due_date" required class="form-control mb-2" />
+    <input type="number" id="project_id" placeholder="Project ID" required class="form-control mb-2" />
+    <input type="number" id="assigned_to" placeholder="Assigned To User ID" class="form-control mb-2" />
+    <button type="submit" class="btn btn-primary">Add Task</button>
+  </form>
+
+  <ul id="tasks-list" class="list-group"></ul>
+</div>
+
+<script>
+  async function loadTasks() {
+    const res = await fetch('/api/tasks');
+    const tasks = await res.json();
+
+    const list = document.getElementById('tasks-list');
+    list.innerHTML = '';
+
+    if (tasks.length === 0) {
+      list.innerHTML = '<li class="list-group-item">No tasks found</li>';
+      return;
+    }
+
+    tasks.forEach(t => {
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      li.textContent = `${t.title} - ${t.description} (Due: ${t.due_date})`;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('task-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+    const description = document.getElementById('description').value;
+    const due_date = document.getElementById('due_date').value;
+    const project_id = parseInt(document.getElementById('project_id').value);
+    const assigned_to = parseInt(document.getElementById('assigned_to').value);
+
+    const res = await fetch('/api/tasks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, description, due_date, project_id, assigned_to })
+    });
+
+    if (res.ok) {
+      e.target.reset();
+      loadTasks();
+    } else {
+      alert('Error adding task');
+    }
+  });
+
+  loadTasks();
+</script>
+<footer>
+  <p>© 2025 Project Management System | Designed by Jayant Kumar</p>
+</footer>
+</body>
+</html>
